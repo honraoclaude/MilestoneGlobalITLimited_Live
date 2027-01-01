@@ -51,6 +51,9 @@ export default async function AdminPage() {
           <span className="px-4 pb-3 text-sm font-semibold text-[#00d4ff] border-b-2 border-[#00d4ff] -mb-px whitespace-nowrap">
             Leads
           </span>
+          <Link href="/admin/stones" className="px-4 pb-3 text-sm text-slate-500 hover:text-slate-300 transition-colors whitespace-nowrap">
+            Map Stones
+          </Link>
           <Link href="/admin/voice-agent" className="px-4 pb-3 text-sm text-slate-500 hover:text-slate-300 transition-colors whitespace-nowrap">
             Voice Agent
           </Link>
