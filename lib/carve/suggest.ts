@@ -73,7 +73,7 @@ export async function suggest(site: Site, signal: AbortSignal): Promise<Carving 
     model: MODEL,
     max_tokens: 4000,
     system: SYSTEM,
-    output_config: { effort: 'low', format: jsonSchemaOutputFormat(schema) },
+    output_config: { effort: 'low', format: jsonSchemaOutputFormat(schema, { transform: false }) },
     messages: [{ role: 'user', content: `Website: ${site.host}\n\n<homepage_text>\n${site.text.replace(/<\/?homepage_text>/gi, '')}\n</homepage_text>` }],
   }, { signal, timeout: 40_000, maxRetries: 1 })
   return reply.stop_reason === 'end_turn' ? check(reply.parsed_output, site) : null

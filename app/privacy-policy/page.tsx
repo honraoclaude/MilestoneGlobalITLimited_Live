@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import LegalPage from '@/components/site/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Milestone Global IT Limited',
@@ -23,13 +23,16 @@ Contact Form
 • Full name
 • Email address
 • Phone number (optional)
-• Company name (optional)
-• Service interest
+• Business name
+• Industry
 • Message content
 
-AI Chat Widget
-• Conversation messages you submit during a chat session
-• Chat sessions are not stored persistently and are not linked to your identity
+"Carve my business"
+• The website address you enter and the text of that website's homepage
+• We remove email addresses and phone numbers that we recognise before the text is sent to an AI
+• We do not store the address, the text or the suggestions
+
+The hours and choices you set on our homepage stay in your browser unless you include them in a contact form message.
 
 Website Usage
 • IP address and browser information collected automatically by our hosting provider
@@ -50,7 +53,7 @@ Our lawful basis for processing is legitimate interests (responding to business 
     content: `We share your data only with the following trusted third-party service providers who process data on our behalf:
 
 • Resend (resend.com) — email delivery service used to send us your contact form submissions. Data is processed in accordance with their privacy policy.
-• Anthropic (anthropic.com) — AI provider powering our chat widget. Messages you send in the chat widget are processed by Anthropic to generate responses. Anthropic does not store or train on your messages by default. See Anthropic's privacy policy for details.
+• Anthropic (anthropic.com) — AI provider behind "Carve my business". The homepage text is processed by Anthropic to write the suggestions. Anthropic normally deletes what it receives within 30 days, and may keep it longer to enforce its usage policy or where the law requires. See Anthropic's privacy policy for details.
 • Fasthosts (fasthosts.co.uk) — our UK-based web hosting provider.
 
 We do not sell your personal data to any third party.`,
@@ -59,7 +62,7 @@ We do not sell your personal data to any third party.`,
     title: '5. How Long We Keep Your Data',
     content: `We retain your contact form enquiry data for up to 2 years from the date of submission, or until you request deletion.
 
-Chat widget conversations are not stored on our servers and are not retained after your session ends.
+We do not keep website addresses, homepage text or suggestions from "Carve my business".
 
 We may retain data longer if required by law or for legitimate business purposes such as resolving disputes.`,
   },
@@ -112,67 +115,11 @@ If you are unhappy with how we have handled your data, you have the right to lod
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-mgil-bg">
-      {/* Header */}
-      <div className="border-b border-white/5 px-6 py-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm text-slate-400 hover:text-[#00d4ff] transition-colors"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Back to site
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#00d4ff] to-[#8b5cf6] flex items-center justify-center">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8L7 4L11 8L7 12L3 8Z" fill="white" opacity="0.9" />
-              </svg>
-            </div>
-            <span className="text-sm font-bold gradient-text">Milestone Global IT Limited</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="mb-12">
-          <div className="section-label mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00d4ff]" />
-            Legal
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-slate-400">
-            Last updated: <span className="text-slate-300">31 May 2026</span>
-          </p>
-          <p className="text-slate-400 mt-3 max-w-2xl">
-            This Privacy Policy explains how Milestone Global IT Limited collects, uses, and protects
-            your personal data in accordance with the UK General Data Protection Regulation (UK GDPR)
-            and the Data Protection Act 2018.
-          </p>
-        </div>
-
-        <div className="space-y-10">
-          {sections.map((section) => (
-            <div key={section.title} className="glass-card p-8">
-              <h2 className="text-lg font-bold text-white mb-4">{section.title}</h2>
-              <div className="text-sm text-slate-400 leading-relaxed whitespace-pre-line">
-                {section.content}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link href="/" className="btn-ghost">
-            ← Back to Milestone Global IT Limited
-          </Link>
-        </div>
-      </div>
-    </main>
+    <LegalPage
+      title="Privacy Policy"
+      updated="1 January 2027"
+      intro="This Privacy Policy explains how Milestone Global IT Limited collects, uses, and protects your personal data in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018."
+      sections={sections}
+    />
   )
 }
