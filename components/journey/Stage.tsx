@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useState } from 'react'
 import { emit, on, world } from './world'
 
-const World = dynamic(() => import('./World'), { ssr: false })
+const World = dynamic(() => import('./WorldCanvas'), { ssr: false })
 
 /** Decides between live 3D and illustrated stills, then mounts the canvas once. */
 function pickMode(): 'still' | 'lite' | 'full' {
