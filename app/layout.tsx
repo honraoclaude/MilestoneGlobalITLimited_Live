@@ -1,115 +1,38 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
+import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import CookieBanner from '@/components/CookieBanner'
+import { site } from '@/lib/site'
+
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
+const space = Space_Grotesk({ subsets: ['latin'], variable: '--font-space', display: 'swap' })
+
+const title = 'AI Consultancy for UK Small Businesses | Milestone Global IT'
+const description =
+  'AI consulting, business process automation and AI chatbot development for local UK businesses. Find out where AI can help yours with Milestone Global IT Limited.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://milestoneglobalit.co.uk'),
-  title: 'Milestone Global IT Limited — AI Agent Services for UK Businesses',
-  description:
-    'Milestone Global IT Limited builds custom AI chatbots, workflow automations, and AI agents for UK businesses. Save hours every week. Free consultation available.',
-  keywords:
-    'AI agents, AI chatbots, workflow automation, AI consulting, UK AI company, Milestone Global IT, business automation UK',
-  openGraph: {
-    title: 'Milestone Global IT Limited — AI Agent Services for UK Businesses',
-    description:
-      'Custom AI chatbots, workflow automation, and AI agents for UK businesses. Save hours every week. Free consultation available.',
-    url: 'https://milestoneglobalit.co.uk',
-    siteName: 'Milestone Global IT Limited',
-    images: [
-      {
-        url: '/A.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Milestone Global IT Limited — AI Agent Services for UK Businesses',
-      },
-    ],
-    locale: 'en_GB',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Milestone Global IT Limited — AI Agent Services for UK Businesses',
-    description:
-      'Custom AI chatbots, workflow automation, and AI agents for UK businesses. Save hours every week.',
-    images: ['/A.jpg'],
-  },
-  verification: {
-    google: 'google0ce8d791806dcacc',
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  alternates: {
-    canonical: 'https://milestoneglobalit.co.uk',
-  },
-}
-
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Organization',
-      '@id': 'https://milestoneglobalit.co.uk/#organization',
-      name: 'Milestone Global IT Limited',
-      url: 'https://milestoneglobalit.co.uk',
-      logo: 'https://milestoneglobalit.co.uk/A.jpg',
-      email: 'info@milestoneglobalit.co.uk',
-      address: {
-        '@type': 'PostalAddress',
-        addressCountry: 'GB',
-      },
-      sameAs: [],
-      description:
-        'UK-based AI agent services company providing custom AI chatbots, workflow automation, AI consulting, and custom AI agent development for businesses.',
-    },
-    {
-      '@type': 'WebSite',
-      '@id': 'https://milestoneglobalit.co.uk/#website',
-      url: 'https://milestoneglobalit.co.uk',
-      name: 'Milestone Global IT Limited',
-      publisher: { '@id': 'https://milestoneglobalit.co.uk/#organization' },
-    },
-    {
-      '@type': 'Service',
-      name: 'AI Chatbots for Business',
-      provider: { '@id': 'https://milestoneglobalit.co.uk/#organization' },
-      description: 'Custom AI chatbots for customer support, lead qualification, and 24/7 business engagement.',
-      areaServed: 'GB',
-      offers: { '@type': 'Offer', price: '1500', priceCurrency: 'GBP', availability: 'https://schema.org/InStock' },
-    },
-    {
-      '@type': 'Service',
-      name: 'Workflow Automation',
-      provider: { '@id': 'https://milestoneglobalit.co.uk/#organization' },
-      description: 'End-to-end automation of business processes using AI agents. Connects CRMs, ERPs, email, and more.',
-      areaServed: 'GB',
-      offers: { '@type': 'Offer', price: '2000', priceCurrency: 'GBP', availability: 'https://schema.org/InStock' },
-    },
-    {
-      '@type': 'Service',
-      name: 'AI Consulting',
-      provider: { '@id': 'https://milestoneglobalit.co.uk/#organization' },
-      description: 'Strategic guidance on AI adoption, ROI analysis, and roadmap planning for UK businesses.',
-      areaServed: 'GB',
-      offers: { '@type': 'Offer', price: '500', priceCurrency: 'GBP', priceSpecification: { '@type': 'UnitPriceSpecification', unitText: 'DAY' } },
-    },
+  metadataBase: new URL(site.url),
+  title,
+  description,
+  keywords: [
+    'AI consultancy', 'AI consulting for small businesses', 'AI automation services', 'AI solutions for local businesses',
+    'business process automation', 'AI chatbot development', 'AI implementation consultancy',
   ],
+  openGraph: {
+    title, description, url: '/', siteName: site.name, locale: 'en_GB', type: 'website',
+    images: [{ url: '/og.jpg', width: 1200, height: 630, alt: 'A dark stone splitting open with golden light. Milestone Global IT Limited: Converting Stone Into Milestone.' }],
+  },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og.jpg'] },
+  verification: { google: 'google0ce8d791806dcacc' },
+  robots: { index: true, follow: true },
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export const viewport: Viewport = { themeColor: '#08090D', colorScheme: 'dark' }
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className="scroll-smooth">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
+    <html lang="en-GB" className={`${inter.variable} ${space.variable}`}>
       <body className="bg-mgil-bg text-slate-200 font-sans antialiased">
         {children}
         <CookieBanner />
