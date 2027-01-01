@@ -8,6 +8,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'mason': '#1D2B33',
         'mgil-bg': '#0a0a0f',
         'mgil-surface': '#0f0f1a',
         'mgil-surface2': '#151525',
@@ -17,6 +18,7 @@ module.exports = {
         'mgil-purple-dim': '#6d47d9',
       },
       fontFamily: {
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       keyframes: {
