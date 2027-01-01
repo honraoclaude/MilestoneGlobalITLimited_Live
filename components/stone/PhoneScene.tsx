@@ -58,7 +58,7 @@ function Telephone({ line, still }: { line: Line; still: boolean }) {
     rings.current?.children.forEach((c, i) => {
       const p = (t * 0.75 + i / 3) % 1, mat = (c as THREE.Mesh).material as THREE.MeshBasicMaterial
       const show = !still && (ring || line === 'desk' || line === 'caller')
-      c.scale.setScalar(line === 'caller' ? 1.3 - p * 0.5 : 0.8 + p * 0.5)
+      c.scale.setScalar(line === 'caller' ? 1.15 - p * 0.4 : 0.75 + p * 0.4)
       mat.opacity = damp(mat.opacity, show ? (1 - Math.abs(p * 2 - 1)) * 0.75 : 0, 12, dt)
     })
   })
