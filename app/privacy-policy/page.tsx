@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import LegalPage from '@/components/site/LegalPage'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy — Milestone Global IT Limited',
@@ -23,8 +23,8 @@ Contact Form
 • Full name
 • Email address
 • Phone number (optional)
-• Company name (optional)
-• Service interest
+• Business name
+• Industry
 • Message content
 
 AI Chat Widget
@@ -112,67 +112,11 @@ If you are unhappy with how we have handled your data, you have the right to lod
 
 export default function PrivacyPolicy() {
   return (
-    <main className="min-h-screen bg-mgil-bg">
-      {/* Header */}
-      <div className="border-b border-white/5 px-6 py-5">
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <Link
-            href="/"
-            className="flex items-center gap-2 text-sm text-slate-400 hover:text-[#00d4ff] transition-colors"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M10 3L5 8l5 5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-            Back to site
-          </Link>
-          <div className="flex items-center gap-2">
-            <div className="w-6 h-6 rounded-md bg-gradient-to-br from-[#00d4ff] to-[#8b5cf6] flex items-center justify-center">
-              <svg width="12" height="12" viewBox="0 0 16 16" fill="none">
-                <path d="M3 8L7 4L11 8L7 12L3 8Z" fill="white" opacity="0.9" />
-              </svg>
-            </div>
-            <span className="text-sm font-bold gradient-text">Milestone Global IT Limited</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div className="mb-12">
-          <div className="section-label mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#00d4ff]" />
-            Legal
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black text-white mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-slate-400">
-            Last updated: <span className="text-slate-300">31 May 2026</span>
-          </p>
-          <p className="text-slate-400 mt-3 max-w-2xl">
-            This Privacy Policy explains how Milestone Global IT Limited collects, uses, and protects
-            your personal data in accordance with the UK General Data Protection Regulation (UK GDPR)
-            and the Data Protection Act 2018.
-          </p>
-        </div>
-
-        <div className="space-y-10">
-          {sections.map((section) => (
-            <div key={section.title} className="glass-card p-8">
-              <h2 className="text-lg font-bold text-white mb-4">{section.title}</h2>
-              <div className="text-sm text-slate-400 leading-relaxed whitespace-pre-line">
-                {section.content}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <Link href="/" className="btn-ghost">
-            ← Back to Milestone Global IT Limited
-          </Link>
-        </div>
-      </div>
-    </main>
+    <LegalPage
+      title="Privacy Policy"
+      updated="31 May 2026"
+      intro="This Privacy Policy explains how Milestone Global IT Limited collects, uses, and protects your personal data in accordance with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018."
+      sections={sections}
+    />
   )
 }
