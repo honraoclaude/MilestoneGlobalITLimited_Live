@@ -52,3 +52,42 @@ export function getLeads(): Lead[] {
 export function updateStatus(id: number, status: string) {
   db.prepare('UPDATE leads SET status = ? WHERE id = ?').run(status, id)
 }
+
+/* ── New milestones on the public map. Nothing is shown until it is approved in /admin/stones. ── */
+db.exec(`
+  CREATE TABLE IF NOT EXISTS stones (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    business   TEXT NOT NULL,
+    area       TEXT NOT NULL,
+    town       TEXT,
+    x          REAL NOT NULL,
+    y          REAL NOT NULL,
+    email      TEXT NOT NULL,
+    website    TEXT,
+    consent_at TEXT DEFAULT (datetime('now')),
+    status     TEXT DEFAULT 'pending'
+  );
+`)
+
+export type Stone = {
+  id: number
+  business: string
+  area: string
+  town: string | null
+  x: number
+  y: number
+  email: string
+  website: string | null
+  consent_at: string
+  status: 'pending' | 'approved'
+}
+export type PublicStone = Pick<Stone, 'id' | 'business' | 'area' | 'town' | 'x' | 'y'>
+
+export function insertStone(s: Omit<Stone, 'id' | 'consent_at' | 'status'>) {
+  db.prepare('INSERT INTO stones (business, area, town, x, y, email, website) VALUES (?, ?, ?, ?, ?, ?, ?)').run(s.business, s.area, s.town, s.x, s.y, s.email, s.website)
+}
+export const hasStone = (business: string, email: string) => !!db.prepare('SELECT 1 FROM stones WHERE lower(business) = lower(?) AND email = ?').get(business, email)
+export const getStones = () => db.prepare("SELECT * FROM stones ORDER BY status = 'approved', consent_at DESC").all() as Stone[]
+export const getPublicStones = () => db.prepare("SELECT id, business, area, town, x, y FROM stones WHERE status = 'approved' ORDER BY id DESC").all() as PublicStone[]
+export const setStoneStatus = (id: number, status: Stone['status']) => db.prepare('UPDATE stones SET status = ? WHERE id = ?').run(status, id)
+export const deleteStone = (id: number) => db.prepare('DELETE FROM stones WHERE id = ?').run(id)
