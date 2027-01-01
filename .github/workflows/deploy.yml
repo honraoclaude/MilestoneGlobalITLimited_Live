@@ -17,5 +17,6 @@ jobs:
           script: |
             cd /var/www/mgil-website
             git pull origin main
+            npm install --include=dev
             npm run build
             pm2 restart mgil-website
