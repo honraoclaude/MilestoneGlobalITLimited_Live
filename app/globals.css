@@ -1,10 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: #0a0a0f;
+  --bg: #08090d;
   --surface: #0f0f1a;
   --surface-2: #151525;
   --blue: #00d4ff;
@@ -15,42 +14,11 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 body {
   background-color: var(--bg);
   color: #e2e8f0;
-  font-family: 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
-}
-
-/* ── Animated CSS grid background ── */
-.grid-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.grid-bg::before {
-  content: '';
-  position: absolute;
-  inset: -60px 0 0 0;
-  background-image:
-    linear-gradient(rgba(0, 212, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(0, 212, 255, 0.06) 1px, transparent 1px);
-  background-size: 60px 60px;
-  animation: grid-move 8s linear infinite;
-}
-
-.grid-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(139, 92, 246, 0.12) 0%, transparent 70%);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 /* ── Glassmorphism card ── */
@@ -75,22 +43,6 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-}
-
-/* ── Shimmer text (hero headline) ── */
-.shimmer-text {
-  background: linear-gradient(
-    90deg,
-    #00d4ff 0%,
-    #8b5cf6 35%,
-    #00d4ff 55%,
-    #8b5cf6 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  animation: shimmer 3s linear infinite;
 }
 
 /* ── Buttons ── */
@@ -138,23 +90,6 @@ body {
   border-color: rgba(0, 212, 255, 0.65);
 }
 
-/* ── Section label ── */
-.section-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 16px;
-  border-radius: 100px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #00d4ff;
-  background: rgba(0, 212, 255, 0.07);
-  border: 1px solid rgba(0, 212, 255, 0.18);
-  margin-bottom: 1rem;
-}
-
 /* ── Scrollbar ── */
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg); }
@@ -162,15 +97,6 @@ body {
 
 .chat-messages::-webkit-scrollbar { width: 4px; }
 .chat-messages::-webkit-scrollbar-thumb { background: rgba(139, 92, 246, 0.35); border-radius: 2px; }
-
-/* ── Hero staggered entrance animations ── */
-/* animation-fill-mode: both = backwards fill (start hidden) + forwards fill (stay visible) */
-.hero-anim-0 { animation: fade-in-up 0.7s ease-out 0s    both; }
-.hero-anim-1 { animation: fade-in-up 0.7s ease-out 0.15s both; }
-.hero-anim-2 { animation: fade-in-up 0.7s ease-out 0.30s both; }
-.hero-anim-3 { animation: fade-in-up 0.7s ease-out 0.45s both; }
-.hero-anim-4 { animation: fade-in-up 0.7s ease-out 0.65s both; }
-.hero-anim-5 { animation: fade-in-up 0.7s ease-out 0.90s both; }
 
 /* ── Input base ── */
 .form-input {
@@ -198,4 +124,72 @@ body {
 select.form-input option {
   background: #0f0f1a;
   color: #e2e8f0;
+}
+
+/* ── Public site ── */
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8 lg:px-12; }
+
+  .h-section {
+    @apply text-balance font-display font-medium;
+    font-size: clamp(2.3rem, 9vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+  @media (min-width: 1024px) { .h-section { font-size: clamp(3.25rem, 5.4vw, 5.5rem); } }
+
+  /* The gold button has one corner cut away, like a dressed stone */
+  .btn-gold, .btn-line {
+    @apply inline-flex min-h-[3rem] items-center justify-center gap-2 px-6 py-3 text-center font-medium;
+  }
+  .btn-gold {
+    color: #08090d;
+    background: linear-gradient(225deg, transparent 0.6rem, #d8a34a 0.62rem);
+    background-size: 100% 100%;
+    transition: filter 0.25s ease;
+  }
+  .btn-gold:hover { filter: brightness(1.14); }
+  .btn-line {
+    @apply rounded-sm border border-white/30 text-soft transition-colors;
+    background: rgb(8 9 13 / 0.45);
+  }
+  .btn-line:hover { border-color: #d8a34a; }
+
+  .field {
+    @apply block min-h-[3rem] w-full rounded-sm border border-white/35 bg-obsidian px-4 py-3 text-base text-soft transition-colors;
+  }
+  .field:hover { @apply border-white/60; }
+  .field:focus { @apply border-digital outline-none; box-shadow: 0 0 0 1px #45e5ff; }
+  .field[aria-invalid] { border-color: #ffb4a6; }
+  select.field { color-scheme: dark; }
+
+  /* Keeps text readable where it passes over the scene */
+  .panel-scrim::before {
+    content: '';
+    position: absolute;
+    inset: -5rem -3rem;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgb(8 9 13 / 0.86), rgb(8 9 13 / 0.6) 60%, transparent);
+  }
+  @media (max-width: 1023px) {
+    .panel-scrim::before {
+      inset: -7rem -1.25rem -14vh;
+      background: linear-gradient(transparent, rgb(8 9 13 / 0.9) 7rem, rgb(8 9 13 / 0.94));
+    }
+  }
+}
+
+.site :focus-visible, .skip:focus-visible { outline: 2px solid #45e5ff; outline-offset: 3px; }
+.site [tabindex='-1']:focus-visible { outline: none; }
+.site .field:focus-visible { outline: none; }
+.site section[id] { scroll-margin-top: 0; }
+
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-enter { animation: page-enter 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  @keyframes page-enter { from { opacity: 0; transform: translateY(16px); } }
 }

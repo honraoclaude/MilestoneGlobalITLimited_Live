@@ -8,6 +8,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        obsidian: '#08090D',
+        charcoal: '#12151C',
+        electric: '#438BFF',
+        digital: '#45E5FF',
+        gold: '#D8A34A',
+        soft: '#F5F5F5',
+        mute: '#9299A6',
         'mgil-bg': '#0a0a0f',
         'mgil-surface': '#0f0f1a',
         'mgil-surface2': '#151525',
@@ -17,46 +24,14 @@ module.exports = {
         'mgil-purple-dim': '#6d47d9',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-space)', 'var(--font-inter)', 'sans-serif'],
       },
       keyframes: {
-        'fade-in-up': {
-          '0%': { opacity: '0', transform: 'translateY(30px)' },
-          '100%': { opacity: '1', transform: 'translateY(0)' },
-        },
-        'grid-move': {
-          '0%': { transform: 'translateY(0)' },
-          '100%': { transform: 'translateY(60px)' },
-        },
-        'glow-pulse': {
-          '0%, 100%': { opacity: '0.3' },
-          '50%': { opacity: '0.7' },
-        },
-        float: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-10px)' },
-        },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% center' },
-          '100%': { backgroundPosition: '200% center' },
-        },
-        blink: {
-          '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0' },
-        },
         'dot-bounce': {
           '0%, 80%, 100%': { transform: 'scale(0.6)', opacity: '0.4' },
           '40%': { transform: 'scale(1)', opacity: '1' },
         },
-      },
-      animation: {
-        'fade-in-up': 'fade-in-up 0.6s ease-out forwards',
-        'grid-move': 'grid-move 8s linear infinite',
-        'glow-pulse': 'glow-pulse 3s ease-in-out infinite',
-        float: 'float 3s ease-in-out infinite',
-        shimmer: 'shimmer 3s linear infinite',
-        blink: 'blink 1s step-start infinite',
-        'dot-bounce': 'dot-bounce 1.4s ease-in-out infinite',
       },
     },
   },
